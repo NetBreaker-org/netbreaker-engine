@@ -34,43 +34,56 @@ func LoadIPBlacklist(filePath *string) (*[]string, error) {
 
 // To append to IP Blacklist config object and to the file simultaneously
 // to be called with go prefix, for concurrency
-func AppendIPBlackList(ip_a []string) int {
-	if ConfigObjectIndices.IPBlackList == nil {
-		var sending_err error = errors.New("Error : Received nil pointer in AppendIPBlackList call")
-		logger.WriteLog(&logger.ErrorTypes.Error, &sending_err)
-		return 1
-	} else {
-		blistFile, err := os.OpenFile(ConfigObjectIndices.IPBlackListFLPTH, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
-		if err != nil {
-			fmt.Println(err)
-			return 1
-		}
+func AppendIPBlackList(instanceName string, ip_a []string) int {
+	for i := range InstanceConfigObjectIndices {
+		if InstanceConfigObjectIndices[i].Metadata.Name == instanceName {
+			//append to file and obj
+			if InstanceConfigObjectIndices[i].Config.InstanceIPBlackList == nil {
+				var sending_err error = errors.New("Error : Received nil pointer in AppendIPBlackList call")
+				logger.WriteLog(&logger.ErrorTypes.Error, &sending_err)
+				return 1
+			} else {
+				blistFile, err := os.OpenFile(InstanceConfigObjectIndices[i].Config.InstanceIPBlackListFLPTH, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+				if err != nil {
+					fmt.Println(err)
+					return 1
+				}
 
-		for i := range ip_a {
-			*ConfigObjectIndices.IPBlackList = append(*ConfigObjectIndices.IPBlackList, ip_a[i])
-			blistFile.WriteString(ip_a[i] + "\n")
+				//write to file
+				for i := range ip_a {
+					*InstanceConfigObjectIndices[i].Config.InstanceIPBlackList = append(*InstanceConfigObjectIndices[i].Config.InstanceIPBlackList, ip_a[i])
+					blistFile.WriteString(ip_a[i] + "\n")
+				}
+				blistFile.Close()
+				return 0
+			}
 		}
-		blistFile.Close()
-		return 0
 	}
+	return 1
+}
+
+// queue struct
+type queueStruct struct {
+	InstanceName string
+	ip_array     []string
 }
 
 // stack handler for DeleteIPBlackList function
 // FIFO indexing
-var deleteIPBlackList_FIFO [][]string
+var deleteIPBlackList_FIFO []queueStruct
 
 // Using this lease variable so that this function can't be called more than once at a time, reducing blacklist file / config object corrruption
 // 1 when a goroutine of DeleteIPBlackList, 0 elsewise
 var deleteIPBlackListLease int = 0
 
-func DeleteIPBlackList(ip_a []string) {
-	deleteIPBlackList_FIFO = append(deleteIPBlackList_FIFO, ip_a)
+func DeleteIPBlackList(instanceName string, ip_a []string) {
+	deleteIPBlackList_FIFO = append(deleteIPBlackList_FIFO, queueStruct{InstanceName: instanceName, ip_array: ip_a})
 	clear_DeleteIPBlackList()
 }
 
 func clear_DeleteIPBlackList() {
 	if deleteIPBlackListLease == 0 {
-		go deleteIPBlackList_(deleteIPBlackList_FIFO[0])
+		go deleteIPBlackList_(deleteIPBlackList_FIFO[0].InstanceName, deleteIPBlackList_FIFO[0].ip_array)
 	} else {
 		var sending_err error = errors.New("Error : Couldn't start DeleteIPBlackList routine")
 		logger.WriteLog(&logger.ErrorTypes.Error, &sending_err)
@@ -80,7 +93,7 @@ func clear_DeleteIPBlackList() {
 
 // To delete entry in IP Blacklist config object and to the file simultaneously
 // to be called with go prefix, for concurrency
-func deleteIPBlackList_(ip_a []string) {
+func deleteIPBlackList_(instanceName string, ip_a []string) {
 	//grab lease variable
 	deleteIPBlackListLease = 1
 

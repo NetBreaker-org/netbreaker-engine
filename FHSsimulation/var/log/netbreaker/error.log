@@ -216,3 +216,7 @@
 
 2026-11-28 16:49:31.739908059 +0530 IST m=+0.000533500  |  No instance named "test" found in instances.json. Exiting process
 
+2026-12-02 11:55:17.96599107 +0530 IST m=+0.001347870  |  Error : Couldn't read file : /home/kaushal/Documents/work/NetBreaker/NetBreaker/FHSsimulation/etc/netbreaker/instances/test2/parsed/hostnameMapping.json while loading Hostname Mapping. Attempting to load again
+
+2026-12-02 11:55:17.968163829 +0530 IST m=+0.003520619  |  Error : Couldn't read file : /home/kaushal/Documents/work/NetBreaker/NetBreaker/FHSsimulation/etc/netbreaker/instances/test/parsed/hostnameMapping.json while loading Hostname Mapping. Attempting to load again
+
