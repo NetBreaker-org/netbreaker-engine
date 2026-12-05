@@ -48,5 +48,11 @@ fi
 rm -rf /etc/netbreaker/seed_schemas
 cp -a "$PROJECT_ROOT/FHSsimulation/etc/netbreaker/seed_schemas" /etc/netbreaker/seed_schemas
 
-printf 'NetBreaker installed successfully.'
-printf 'Run: netbreaker --help"
+REAL_USER="${SUDO_USER:-$(whoami)}"
+REAL_GROUP=$(id -gn "$REAL_USER")
+
+chown -R "$REAL_USER:$REAL_GROUP" /etc/netbreaker
+
+
+printf 'NetBreaker installed successfully.\n'
+printf 'Run: netbreaker --help\n'
