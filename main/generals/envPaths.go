@@ -1,6 +1,9 @@
 package generals
 
-import "path/filepath"
+import (
+	"os"
+	"path/filepath"
+)
 
 func SetSysPath(hi string) string {
 	a, b := filepath.Abs(hi)
@@ -10,7 +13,13 @@ func SetSysPath(hi string) string {
 	return a
 }
 
-var EnvPath Paths = Paths{SystemPath: SetSysPath("./FHSsimulation")}
+var rootPath = os.Getenv("NETBREAKER_ROOT")
 
-// switch to this before production
-// var EnvPath Paths = Paths{SystemPath: ""}
+func init() {
+	if rootPath == "" {
+		rootPath = "/"
+	}
+	EnvPath = Paths{SystemPath: SetSysPath(rootPath)}
+}
+
+var EnvPath Paths
