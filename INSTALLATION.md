@@ -3,8 +3,8 @@
 <p>Clone the repository and run the installer with root privileges:</p>
 
 ```bash
-git clone https://github.com/kaushal937/NetBreaker.git
-cd NetBreaker
+git clone https://github.com/NetBreaker-org/netbreaker-engine.git
+cd netbreaker-engine
 sudo ./install.sh
 ```
 
