@@ -34,3 +34,48 @@
 <p>
   It is not yet a stable release.
 </p>
+
+<h2>Technologies</h2>
+
+<ul>
+  <li>TypeScript</li>
+  <li>C++ (Future Scope)</li>
+  <li>Go</li>
+</ul>
+
+<h2>Project Links</h2>
+
+<ul>
+  <li>
+    <a href="https://github.com/NetBreaker-org/netbreaker-engine">
+      GitHub Repository
+    </a>
+  </li>
+  <li>
+    <a href="https://netbreaker.org">
+      Website
+    </a>
+  </li>
+  <li>
+    <a href="https://netbreaker.org/docs">
+      Docs
+    </a>
+  </li>
+</ul>
+
+<h2>License</h2>
+
+<p>
+  See the <a href="LICENSE">LICENSE</a> file for licensing information.
+</p>
+
+<strong>
+  Note : NetBreaker is going through major architectural modifications. Using it is not advised.
+</strong>
+
+<hr>
+
+<p align="center">
+  Copyright &copy; 2026
+  <a href="https://github.com/kaushal937">kaushal937</a>.<br>
+</p>
