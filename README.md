@@ -47,17 +47,17 @@
 
 <ul>
   <li>
-    <a href="https://github.com/kaushal937/NetBreaker">
+    <a href="https://github.com/NetBreaker-org/netbreaker-engine">
       GitHub Repository
     </a>
   </li>
   <li>
-    <a href="https://netbreaker.maywill.online">
+    <a href="https://netbreaker.org">
       Website
     </a>
   </li>
   <li>
-    <a href="https://netbreaker.maywill.online/docs">
+    <a href="https://netbreaker.org/docs">
       Docs
     </a>
   </li>
